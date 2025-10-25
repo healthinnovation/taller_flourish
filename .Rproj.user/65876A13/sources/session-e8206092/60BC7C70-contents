@@ -1,0 +1,165 @@
+---
+title: "Tutorial de Flourish"
+subtitle: "Visualización de datos interactiva"
+author: "InnovaLab"
+format:
+  html:
+    toc: true               
+    toc-location: right      
+    toc-title: "Contenido"  
+    toc-depth: 2            
+    theme: cosmo            
+    number-sections: true   
+    smooth-scroll: true     
+    page-layout: full       
+editor: visual
+---
+
+# Introducción
+
+Hoy en día vemos por todas partes gráficos interactivos, animaciones y mapas que hacen que los datos cobren vida. Son visualizaciones tan llamativas que inevitablemente nos preguntamos: **¿dónde las hacen?, ¿qué herramienta utilizan?**
+
+![](img/flourish/2022-Global-Temperature-Anomaly-Chart.gif)
+
+Una de las plataformas más utilizadas para crear este tipo de visualizaciones sin necesidad de programar es **Flourish**.
+
+# ¿Qué es Flourish?
+
+Flourish es una herramienta web que permite crear visualizaciones interactivas sin necesidad de programar. Se utiliza ampliamente en comunicación científica, periodismo de datos y docencia.\
+<video autoplay muted loop playsinline width="100%" style="border-radius:12px; margin:1em 0;"> <source src="https://flourish.studio/video/homepage_video_apr2025.mp4" type="video/mp4"> </video>
+
+# ¿Cómo iniciar?
+
+Para crear una visualización en Flourish, sigue los siguientes pasos
+
+1.  **Registrarse** en la [plataforma](https://flourish.studio)
+
+    ![](img/flourish/Captura%20de%20pantalla%202025-10-24%20215632.png)
+
+2.  **Crear nuevo proyecto**: en tu página de proyectos, haz clic en *New visualization*.
+
+    ![](img/flourish/bbf990db-cb8b-4684-aedf-88267275b6ff.png){width="114" height="24"}
+
+3.  **Elegir una plantilla**: se abrirá el *template chooser*. Puedes buscar por nombre, filtrar por tipo o propósito.
+
+    ![](img/flourish/template-chooser_optimized.gif)
+
+4.  Si sabes qué tipo de plantilla deseas, escríbela en la barra de búsqueda.
+
+    ![](img/flourish/search.gif)
+
+> 💡 **Recomendación:** Los *starting points* son ejemplos prediseñados con una plantilla. Puedes modificarlos ajustando las configuraciones específicas
+
+También puedes **filtrar** las plantillas según el tipo (gráficos de barras, mapas, diagramas de flujo, etc.). Esto facilita la navegación cuando aún no tienes claro cuál usar.
+
+![](img/flourish/template-chooser_optimized%20(1).gif)
+
+4.  **Editor de visualización**: al abrir una plantilla verás cuatro partes principales:
+
+    -   **Preview tab**: vista previa del gráfico.
+
+        ![](img/flourish/file-HAn7TnanzQ.png){width="134" height="23"}
+
+    -   **Data tab**: para subir o editar tus datos.\
+        ![](img/flourish/file-jRPeRwvKLb.png){width="134" height="23"}
+
+        ![](img/flourish/file-TvXMlwYBXN.png)
+
+        **Column bindings**: asigna qué columna se usará como eje, categoría o valor.\
+        ![](img/flourish/file-ojebhzlT7P.png)
+
+    -   **Preview settings**: personaliza colores, títulos, accesibilidad. Aquí puedes **personalizar el estilo visual** (fuentes, colores, leyenda, etc.) para alinearlo con tus criterios de comunicación.
+
+        ![](img/flourish/file-X8094ahV9Q.png)
+
+5.  **Publica** tu gráfico: Haz clicl en **Export & publish**, y luego en **Publish to share and embed**. 
+
+    ![](img/flourish/file-fkU7mjrDNK.png){width="175"} ![](img/flourish/file-nETjUeLjNJ.png){width="175"}
+
+# Caso de estudio
+
+A lo largo de este caso de estudio exploraremos cómo **Flourish** puede utilizarse no solo para graficar datos, sino para **contar historias visuales** que integren información ambiental, climática y sanitaria. El propósito es mostrar cómo una secuencia de visualizaciones puede reforzar la narrativa sobre los efectos del cambio climático y su relación con fenómenos naturales y enfermedades infecciosas. Este enfoque de *data storytelling* permite:
+
+-   Traducir indicadores complejos en mensajes visuales accesibles.
+
+-   Comparar distintas escalas (global, regional, local).
+
+-   Identificar patrones espaciales y temporales en torno a salud y ambiente.
+
+Para ello, se desarrollarán **dos casos de estudio**:
+
+## Índice de calidad de aire (Air Quality Index - AQI)
+
+El **AQI** es un indicador compuesto que resume el nivel de contaminación atmosférica a partir de la concentración de varios contaminantes (PM₂.₅, PM₁₀, ozono, dióxido de nitrógeno, dióxido de azufre y monóxido de carbono). Su escala va de 0 a 500, donde valores más altos indican una mayor contaminación y, por tanto, un mayor riesgo para la salud humana.
+
+**Fuente de datos:** Datos abiertos de calidad del aire integrados desde estaciones y satélites ambientales.\
+📥 [Descargar base (.csv)](data/air_quality_index.csv)
+
+![](img/flourish/Captura%20de%20pantalla%202025-10-24%20221018.png)
+
+> 💡 **Nota:** Antes de subir esta base a *Flourish*, asegúrate de que contenga las columnas `country`, `latitude`, `longitude`, `AQI`, y `date`, lo que permitirá generar correctamente la proyección geográfica del mapa.
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+
+library(readr)
+library(tidyverse)
+library(knitr)
+library(kableExtra)
+air_quality_index <- read_csv("data/air_quality_index.csv")
+
+air_quality_index<-air_quality_index %>% select(Country, City, "AQI Value", lat, lng)
+
+air_quality_index %>%
+  head(10) %>%
+  kbl(caption = "Índice de Calidad del Aire (AQI)") %>%
+  kable_styling(bootstrap_options = c("striped", "hover", "condensed", "responsive"))
+
+```
+
+1.  Elegir la opcion: **Simple point map**
+
+    ![](img/flourish/visual.png)
+
+2.  **Importar** la data y seleccionar las columnas pertinentes. Para luego, **ajustar** los parametros del gráfico
+
+![](img/flourish/ejercicio1.mp4)
+
+## Dengue
+
+El dengue es una de las enfermedades infecciosas más sensibles a los cambios ambientales y climáticos. Su transmisión depende de múltiples factores ---temperatura, humedad, lluvias y densidad de mosquitos vectores--- que, al combinarse, determinan los patrones estacionales y geográficos de la enfermedad.En este caso analizaremos la distribución y evolución de los **casos de dengue por distrito**, utilizando el conjunto de datos [***Datos abiertos 2000-2023***](data/dengue_acumulado_departamento_region.csv),
+
+![](img/flourish/ejercicio2.mp4)
+
+# Ejercicio
+
+Los terremotos constituyen una de las expresiones más visibles de la dinámica interna del planeta. Cada evento representa una liberación repentina de energía acumulada en las placas tectónicas, y su estudio permite comprender mejor los patrones geológicos, los riesgos naturales y la vulnerabilidad de las poblaciones expuestas.
+
+![](img/flourish/Captura%20de%20pantalla%202025-10-25%20081552.png)
+
+Para este análisis utilizaremos la base [*Earthquakes 2023 Global*](data/earthquakes_2023_global.csv), la cual recopila información detallada sobre los eventos sísmicos ocurridos en todo el mundo durante el año 2023. El conjunto de datos incluye parámetros clave como:
+
+-   **Time:** marca temporal del evento sísmico.
+-   **Latitude / Longitude:** coordenadas geográficas del epicentro.
+-   **Depth:** profundidad del sismo (en km).
+-   **Mag:** magnitud del evento.
+-   **MagType:** tipo de escala de magnitud utilizada (Mw, Mb, Ms, etc.).
+
+El objetivo de este ejercicio es **explorar qué tipo de visualizaciones podrían ayudarnos a describir y comunicar mejor esta información**.\
+Algunas preguntas que pueden guiar el análisis son:
+
+-   ¿Cómo se distribuyen los terremotos a lo largo del globo?
+-   ¿Existen zonas con mayor densidad o recurrencia sísmica?
+-   ¿Cómo varía la magnitud promedio según la profundidad o la ubicación?
+-   ¿Podríamos identificar patrones temporales a lo largo del año 2023?
+
+# Consideraciones
+
+-   Revisa la estructura de tus datos antes de subirlos (una fila por observación, una columna por variable).
+-   Personaliza estilos para mejorar legibilidad y coherencia institucional.
+-   Evalúa privacidad y licencias de los datos antes de publicarlos.
+-   Usa Flourish para la comunicación, no para el análisis estadístico.
+
+------------------------------------------------------------------------

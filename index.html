@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.3.353">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="InnovaLab">
+
+<title>Tutorial de Flourish</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="index_files/libs/clipboard/clipboard.min.js"></script>
+<script src="index_files/libs/quarto-html/quarto.js"></script>
+<script src="index_files/libs/quarto-html/popper.min.js"></script>
+<script src="index_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="index_files/libs/quarto-html/anchor.min.js"></script>
+<link href="index_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="index_files/libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="index_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="index_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="index_files/libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<style>html{ scroll-behavior: smooth; }</style>
+
+<script src="index_files/libs/kePrint-0.0.1/kePrint.js"></script>
+<link href="index_files/libs/lightable-0.0.1/lightable.css" rel="stylesheet">
+
+
+</head>
+
+<body>
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-full">
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+  <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Contenido</h2>
+   
+  <ul class="collapse">
+  <li><a href="#introducción" id="toc-introducción" class="nav-link active" data-scroll-target="#introducción"><span class="header-section-number">1</span> Introducción</a></li>
+  <li><a href="#qué-es-flourish" id="toc-qué-es-flourish" class="nav-link" data-scroll-target="#qué-es-flourish"><span class="header-section-number">2</span> ¿Qué es Flourish?</a></li>
+  <li><a href="#cómo-iniciar" id="toc-cómo-iniciar" class="nav-link" data-scroll-target="#cómo-iniciar"><span class="header-section-number">3</span> ¿Cómo iniciar?</a></li>
+  <li><a href="#caso-de-estudio" id="toc-caso-de-estudio" class="nav-link" data-scroll-target="#caso-de-estudio"><span class="header-section-number">4</span> Caso de estudio</a>
+  <ul class="collapse">
+  <li><a href="#índice-de-calidad-de-aire-air-quality-index---aqi" id="toc-índice-de-calidad-de-aire-air-quality-index---aqi" class="nav-link" data-scroll-target="#índice-de-calidad-de-aire-air-quality-index---aqi"><span class="header-section-number">4.1</span> Índice de calidad de aire (Air Quality Index - AQI)</a></li>
+  <li><a href="#dengue" id="toc-dengue" class="nav-link" data-scroll-target="#dengue"><span class="header-section-number">4.2</span> Dengue</a></li>
+  </ul></li>
+  <li><a href="#ejercicio" id="toc-ejercicio" class="nav-link" data-scroll-target="#ejercicio"><span class="header-section-number">5</span> Ejercicio</a></li>
+  <li><a href="#consideraciones" id="toc-consideraciones" class="nav-link" data-scroll-target="#consideraciones"><span class="header-section-number">6</span> Consideraciones</a></li>
+  </ul>
+</nav>
+</div>
+<main class="content column-page-left" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Tutorial de Flourish</h1>
+<p class="subtitle lead">Visualización de datos interactiva</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>InnovaLab </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+</header>
+
+<section id="introducción" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Introducción</h1>
+<p>Hoy en día vemos por todas partes gráficos interactivos, animaciones y mapas que hacen que los datos cobren vida. Son visualizaciones tan llamativas que inevitablemente nos preguntamos: <strong>¿dónde las hacen?, ¿qué herramienta utilizan?</strong></p>
+<p><img src="img/flourish/2022-Global-Temperature-Anomaly-Chart.gif" class="img-fluid"></p>
+<p>Una de las plataformas más utilizadas para crear este tipo de visualizaciones sin necesidad de programar es <strong>Flourish</strong>.</p>
+</section>
+<section id="qué-es-flourish" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> ¿Qué es Flourish?</h1>
+<p>Flourish es una herramienta web que permite crear visualizaciones interactivas sin necesidad de programar. Se utiliza ampliamente en comunicación científica, periodismo de datos y docencia.<br>
+<video autoplay="" muted="" loop="" playsinline="" width="100%" style="border-radius:12px; margin:1em 0;"> <source src="https://flourish.studio/video/homepage_video_apr2025.mp4" type="video/mp4"> </video></p>
+</section>
+<section id="cómo-iniciar" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> ¿Cómo iniciar?</h1>
+<p>Para crear una visualización en Flourish, sigue los siguientes pasos</p>
+<ol type="1">
+<li><p><strong>Registrarse</strong> en la <a href="https://flourish.studio">plataforma</a></p>
+<p><img src="img/flourish/Captura%20de%20pantalla%202025-10-24%20215632.png" class="img-fluid"></p></li>
+<li><p><strong>Crear nuevo proyecto</strong>: en tu página de proyectos, haz clic en <em>New visualization</em>.</p>
+<p><img src="img/flourish/bbf990db-cb8b-4684-aedf-88267275b6ff.png" width="114" height="24"></p></li>
+<li><p><strong>Elegir una plantilla</strong>: se abrirá el <em>template chooser</em>. Puedes buscar por nombre, filtrar por tipo o propósito.</p>
+<p><img src="img/flourish/template-chooser_optimized.gif" class="img-fluid"></p></li>
+<li><p>Si sabes qué tipo de plantilla deseas, escríbela en la barra de búsqueda.</p>
+<p><img src="img/flourish/search.gif" class="img-fluid"></p></li>
+</ol>
+<blockquote class="blockquote">
+<p>💡 <strong>Recomendación:</strong> Los <em>starting points</em> son ejemplos prediseñados con una plantilla. Puedes modificarlos ajustando las configuraciones específicas</p>
+</blockquote>
+<p>También puedes <strong>filtrar</strong> las plantillas según el tipo (gráficos de barras, mapas, diagramas de flujo, etc.). Esto facilita la navegación cuando aún no tienes claro cuál usar.</p>
+<p><img src="img/flourish/template-chooser_optimized%20(1).gif" class="img-fluid"></p>
+<ol start="4" type="1">
+<li><p><strong>Editor de visualización</strong>: al abrir una plantilla verás cuatro partes principales:</p>
+<ul>
+<li><p><strong>Preview tab</strong>: vista previa del gráfico.</p>
+<p><img src="img/flourish/file-HAn7TnanzQ.png" width="134" height="23"></p></li>
+<li><p><strong>Data tab</strong>: para subir o editar tus datos.<br>
+<img src="img/flourish/file-jRPeRwvKLb.png" width="134" height="23"></p>
+<p><img src="img/flourish/file-TvXMlwYBXN.png" class="img-fluid"></p>
+<p><strong>Column bindings</strong>: asigna qué columna se usará como eje, categoría o valor.<br>
+<img src="img/flourish/file-ojebhzlT7P.png" class="img-fluid"></p></li>
+<li><p><strong>Preview settings</strong>: personaliza colores, títulos, accesibilidad. Aquí puedes <strong>personalizar el estilo visual</strong> (fuentes, colores, leyenda, etc.) para alinearlo con tus criterios de comunicación.</p>
+<p><img src="img/flourish/file-X8094ahV9Q.png" class="img-fluid"></p></li>
+</ul></li>
+<li><p><strong>Publica</strong> tu gráfico: Haz clicl en <strong>Export &amp; publish</strong>, y luego en <strong>Publish to share and embed</strong>.&nbsp;</p>
+<p><img src="img/flourish/file-fkU7mjrDNK.png" class="img-fluid" width="175"> <img src="img/flourish/file-nETjUeLjNJ.png" class="img-fluid" width="175"></p></li>
+</ol>
+</section>
+<section id="caso-de-estudio" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> Caso de estudio</h1>
+<p>A lo largo de este caso de estudio exploraremos cómo <strong>Flourish</strong> puede utilizarse no solo para graficar datos, sino para <strong>contar historias visuales</strong> que integren información ambiental, climática y sanitaria. El propósito es mostrar cómo una secuencia de visualizaciones puede reforzar la narrativa sobre los efectos del cambio climático y su relación con fenómenos naturales y enfermedades infecciosas. Este enfoque de <em>data storytelling</em> permite:</p>
+<ul>
+<li><p>Traducir indicadores complejos en mensajes visuales accesibles.</p></li>
+<li><p>Comparar distintas escalas (global, regional, local).</p></li>
+<li><p>Identificar patrones espaciales y temporales en torno a salud y ambiente.</p></li>
+</ul>
+<p>Para ello, se desarrollarán <strong>dos casos de estudio</strong>:</p>
+<section id="índice-de-calidad-de-aire-air-quality-index---aqi" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="índice-de-calidad-de-aire-air-quality-index---aqi"><span class="header-section-number">4.1</span> Índice de calidad de aire (Air Quality Index - AQI)</h2>
+<p>El <strong>AQI</strong> es un indicador compuesto que resume el nivel de contaminación atmosférica a partir de la concentración de varios contaminantes (PM₂.₅, PM₁₀, ozono, dióxido de nitrógeno, dióxido de azufre y monóxido de carbono). Su escala va de 0 a 500, donde valores más altos indican una mayor contaminación y, por tanto, un mayor riesgo para la salud humana.</p>
+<p><strong>Fuente de datos:</strong> Datos abiertos de calidad del aire integrados desde estaciones y satélites ambientales.<br>
+📥 <a href="data/air_quality_index.csv">Descargar base (.csv)</a></p>
+<p><img src="img/flourish/Captura%20de%20pantalla%202025-10-24%20221018.png" class="img-fluid"></p>
+<blockquote class="blockquote">
+<p>💡 <strong>Nota:</strong> Antes de subir esta base a <em>Flourish</em>, asegúrate de que contenga las columnas <code>country</code>, <code>latitude</code>, <code>longitude</code>, <code>AQI</code>, y <code>date</code>, lo que permitirá generar correctamente la proyección geográfica del mapa.</p>
+</blockquote>
+<div class="cell">
+<div class="cell-output-display">
+<div class="table-responsive">
+<table class="table table-striped table-hover table-condensed table-sm small" data-quarto-postprocess="true">
+<caption>Índice de Calidad del Aire (AQI)</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Country</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">City</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">AQI Value</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">lat</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">lng</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Russian Federation</td>
+<td style="text-align: left;">Praskoveya</td>
+<td style="text-align: right;">51</td>
+<td style="text-align: right;">44.7444</td>
+<td style="text-align: right;">44.2031</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Brazil</td>
+<td style="text-align: left;">Presidente Dutra</td>
+<td style="text-align: right;">41</td>
+<td style="text-align: right;">-5.2900</td>
+<td style="text-align: right;">-44.4900</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Brazil</td>
+<td style="text-align: left;">Presidente Dutra</td>
+<td style="text-align: right;">41</td>
+<td style="text-align: right;">-11.2958</td>
+<td style="text-align: right;">-41.9869</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Italy</td>
+<td style="text-align: left;">Priolo Gargallo</td>
+<td style="text-align: right;">66</td>
+<td style="text-align: right;">37.1667</td>
+<td style="text-align: right;">15.1833</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Poland</td>
+<td style="text-align: left;">Przasnysz</td>
+<td style="text-align: right;">34</td>
+<td style="text-align: right;">53.0167</td>
+<td style="text-align: right;">20.8833</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">United States of America</td>
+<td style="text-align: left;">Punta Gorda</td>
+<td style="text-align: right;">54</td>
+<td style="text-align: right;">16.1005</td>
+<td style="text-align: right;">-88.8074</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">United States of America</td>
+<td style="text-align: left;">Punta Gorda</td>
+<td style="text-align: right;">54</td>
+<td style="text-align: right;">26.8941</td>
+<td style="text-align: right;">-82.0513</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Belgium</td>
+<td style="text-align: left;">Puurs</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">51.0761</td>
+<td style="text-align: right;">4.2803</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Russian Federation</td>
+<td style="text-align: left;">Pyatigorsk</td>
+<td style="text-align: right;">54</td>
+<td style="text-align: right;">44.0500</td>
+<td style="text-align: right;">43.0667</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">China</td>
+<td style="text-align: left;">Qinzhou</td>
+<td style="text-align: right;">68</td>
+<td style="text-align: right;">21.9500</td>
+<td style="text-align: right;">108.6167</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+</div>
+</div>
+<ol type="1">
+<li><p>Elegir la opcion: <strong>Simple point map</strong></p>
+<p><img src="img/flourish/visual.png" class="img-fluid"></p></li>
+<li><p><strong>Importar</strong> la data y seleccionar las columnas pertinentes. Para luego, <strong>ajustar</strong> los parametros del gráfico</p></li>
+</ol>
+<p><video src="img/flourish/ejercicio1.mp4" class="img-fluid" controls=""><a href="img/flourish/ejercicio1.mp4">Video</a></video></p>
+</section>
+<section id="dengue" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="dengue"><span class="header-section-number">4.2</span> Dengue</h2>
+<p>El dengue es una de las enfermedades infecciosas más sensibles a los cambios ambientales y climáticos. Su transmisión depende de múltiples factores —temperatura, humedad, lluvias y densidad de mosquitos vectores— que, al combinarse, determinan los patrones estacionales y geográficos de la enfermedad.En este caso analizaremos la distribución y evolución de los <strong>casos de dengue por distrito</strong>, utilizando el conjunto de datos <a href="data/dengue_acumulado_departamento_region.csv"><strong><em>Datos abiertos 2000-2023</em></strong></a>,</p>
+<p><video src="img/flourish/ejercicio2.mp4" class="img-fluid" controls=""><a href="img/flourish/ejercicio2.mp4">Video</a></video></p>
+</section>
+</section>
+<section id="ejercicio" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> Ejercicio</h1>
+<p>Los terremotos constituyen una de las expresiones más visibles de la dinámica interna del planeta. Cada evento representa una liberación repentina de energía acumulada en las placas tectónicas, y su estudio permite comprender mejor los patrones geológicos, los riesgos naturales y la vulnerabilidad de las poblaciones expuestas.</p>
+<p><img src="img/flourish/Captura%20de%20pantalla%202025-10-25%20081552.png" class="img-fluid"></p>
+<p>Para este análisis utilizaremos la base <a href="data/earthquakes_2023_global.csv"><em>Earthquakes 2023 Global</em></a>, la cual recopila información detallada sobre los eventos sísmicos ocurridos en todo el mundo durante el año 2023. El conjunto de datos incluye parámetros clave como:</p>
+<ul>
+<li><strong>Time:</strong> marca temporal del evento sísmico.</li>
+<li><strong>Latitude / Longitude:</strong> coordenadas geográficas del epicentro.</li>
+<li><strong>Depth:</strong> profundidad del sismo (en km).</li>
+<li><strong>Mag:</strong> magnitud del evento.</li>
+<li><strong>MagType:</strong> tipo de escala de magnitud utilizada (Mw, Mb, Ms, etc.).</li>
+</ul>
+<p>El objetivo de este ejercicio es <strong>explorar qué tipo de visualizaciones podrían ayudarnos a describir y comunicar mejor esta información</strong>.<br>
+Algunas preguntas que pueden guiar el análisis son:</p>
+<ul>
+<li>¿Cómo se distribuyen los terremotos a lo largo del globo?</li>
+<li>¿Existen zonas con mayor densidad o recurrencia sísmica?</li>
+<li>¿Cómo varía la magnitud promedio según la profundidad o la ubicación?</li>
+<li>¿Podríamos identificar patrones temporales a lo largo del año 2023?</li>
+</ul>
+</section>
+<section id="consideraciones" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> Consideraciones</h1>
+<ul>
+<li>Revisa la estructura de tus datos antes de subirlos (una fila por observación, una columna por variable).</li>
+<li>Personaliza estilos para mejorar legibilidad y coherencia institucional.</li>
+<li>Evalúa privacidad y licencias de los datos antes de publicarlos.</li>
+<li>Usa Flourish para la comunicación, no para el análisis estadístico.</li>
+</ul>
+<hr>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button', {
+    text: function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+  });
+  clipboard.on('success', function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  });
+  function tippyHover(el, contentFn) {
+    const config = {
+      allowHTML: true,
+      content: contentFn,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start'
+    };
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      return note.innerHTML;
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+
+
+
+<script src="index_files/libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
